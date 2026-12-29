@@ -43,12 +43,12 @@ Nothing is sent anywhere: the page forbids itself every connection (`connect-src
 
 ## How good is it?
 
-Measured in December 2026. The first two rows come from 11 services whose texts had not been used for writing the rules. After reading the first 8 of them the rules were repaired; the number for those 8 is the one from before that repair.
+Measured in December 2026. The first two rows come from 18 services whose texts had not been used for writing the rules. What was wrong in them was repaired afterwards; the numbers are the ones from before those repairs.
 
 | | |
 |---|---|
-| Terms and privacy policies of 11 services, against the marks of [ToS;DR](https://tosdr.org) volunteers | found 99 of 117 (85 %) |
-| Of 178 findings in them, read one by one | about 155 (87 %) were right |
+| Terms and privacy policies of 18 services, against the marks of [ToS;DR](https://tosdr.org) volunteers | found 156 of 180 (87 %) |
+| Of 348 findings in them, read one by one | about 300 (86 %) were right |
 | Contracts between companies, against the marks of lawyers ([CUAD](https://www.atticusprojectai.org/cuad)) | governing law: 97 %, limit of liability: 71 %, renewal: 64 %, notice, not competing and who owns the work: only about half. The rules were adjusted with the help of these same contracts, so on new ones expect less |
 
 The rules for rent, job and loan papers are the youngest and were tried on only a few real ones. So: read the sentence, not only the title. **It is not legal advice, and "nothing found" does not mean harmless.** It reads English texts only; the explanations are in English and Bangla. A PDF that is only a picture of the page has no text to read.
@@ -71,6 +71,6 @@ It missed something, or showed nonsense? Open an issue with the sentence and a l
 
 শেষ তারিখ ক্যালেন্ডারে রাখা যায়, বাতিল বা টাকা ফেরতের চিঠি রেডি পাওয়া যায়, আর পুরোনো শর্তের সাথে নতুনটা মিলিয়ে দেখা যায়। কোথাও কিছু পাঠায় না, AI নেই, অ্যাকাউন্ট লাগে না।
 
-আপাতত শুধু ইংরেজি লেখা পড়তে পারে। যা ধরার কথা তার কিছু বাদ পড়ে, আর ১০টার মধ্যে প্রায় ১টা কথা অদরকারি হতে পারে, তাই বাক্যটা নিজে পড়ে নিন। এটা আইনি পরামর্শ না।
+আপাতত শুধু ইংরেজি লেখা পড়তে পারে। যা ধরার কথা তার কিছু বাদ পড়ে, আর ৭টার মধ্যে প্রায় ১টা কথা অদরকারি বা ভুল হতে পারে, তাই বাক্যটা নিজে পড়ে নিন। এটা আইনি পরামর্শ না।
 
 MIT license.
