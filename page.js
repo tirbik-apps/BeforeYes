@@ -152,12 +152,20 @@
   }
   async function load(f) { if (!f) return; const u = T().ui; $('file').textContent = u.reading; $('file').disabled = true; const x = await textOf(f); $('file').disabled = false; $('file').textContent = u.file; if (!x.text) return check('', x.why); $('box').value = x.text; check(x.text); }
 
-  $('lang').onclick = () => { lang = lang === 'en' ? 'bn' : 'en'; try { localStorage.setItem('lang', lang); } catch (e) {} const w = $('start').querySelector('.warn'); draw(); if (w && !R) $('box').before(el('p', { className: 'warn' }, T().ui.short)); };
+  $('lang').onclick = () => { lang = lang === 'en' ? 'bn' : 'en'; try { localStorage.setItem('lang', lang); } catch (e) {} if (inside) { chrome.storage.local.set({ lang }); self(); } const w = $('start').querySelector('.warn'); draw(); if (w && !R) $('box').before(el('p', { className: 'warn' }, T().ui.short)); };
   $('file').onclick = () => $('pick').click(); $('pick').onchange = e => { load(e.target.files[0]); e.target.value = ''; };
   $('example').onclick = () => { $('box').value = BW.example; check(BW.example); };
   let wait; $('box').oninput = e => { clearTimeout(wait); const pasted = /paste|drop/i.test(e.inputType || ''); if (pasted || $('box').value.length > 1500) wait = setTimeout(() => check($('box').value), pasted ? 0 : 900); };
   addEventListener('dragover', e => { if ([...e.dataTransfer.types].includes('Files')) e.preventDefault(); }); addEventListener('drop', e => { if (e.dataTransfer.files.length) { e.preventDefault(); load(e.dataTransfer.files[0]); } });
   draw(); shelve();
+  // As a browser extension: the switch for showing itself. The browser asks for the right to read pages; without a yes it stays off.
+  const EVERY = { origins: ['http://*/*', 'https://*/*'] };
+  async function self() {
+    const u = T().ui, { auto, off = [] } = await chrome.storage.local.get(['auto', 'off']), on = !!auto && await chrome.permissions.contains(EVERY), had = $('auto').contains(document.activeElement);
+    const b = el('button', { type: 'button', id: 'switch', className: on ? '' : 'main', on: { click: async () => { if (on) { await chrome.storage.local.set({ auto: false }); await chrome.permissions.remove(EVERY).catch(() => {}); } else if (await chrome.permissions.request(EVERY).catch(() => false)) { await chrome.storage.local.set({ auto: true }); say(u.autoTabs); } self(); } } }, on ? u.autoNo : u.autoYes);
+    $('auto').hidden = false; $('auto').replaceChildren(el('h2', {}, on ? u.autoOnT : u.autoOffT), el('p', { className: 'soft' }, on ? u.autoOn + ' ' + u.autoTabs : u.autoOff), el('div', { className: 'btns' }, b), ...(off.length ? [el('p', { className: 'soft' }, u.autoSites + off.slice(-20).join(', ')), el('div', { className: 'btns' }, el('button', { type: 'button', on: { click: async () => { await chrome.storage.local.set({ off: [] }); self(); } } }, u.autoClear))] : [])); if (had) $('switch').focus();
+  }
+  if (inside) { chrome.storage.local.set({ lang }); self(); }
   // As a browser extension: the text of the page on which the button was pressed. It is taken once and then forgotten.
   if (inside && location.hash === '#page') chrome.storage.session.get('page').then(x => { chrome.storage.session.remove('page'); history.replaceState(null, '', location.pathname); const s = x.page && x.page.text || ''; links = (x.page && x.page.links || []).filter(l => /^https?:\/\//i.test(l.url)).slice(0, 12); if (!s) return check('', T().ui.nopage); if (links.length && !BY.read(s).looks) return draw(); $('box').value = BY.tidy(s).trim(); check(s); });
   if (!inside && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});

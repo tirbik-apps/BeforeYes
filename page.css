@@ -59,3 +59,4 @@ footer{padding-top:32px;padding-bottom:48px;color:var(--soft)}footer p{margin:6p
 #back{display:none}
 @media(max-width:900px){header,main,footer{padding-left:14px;padding-right:14px}.two{display:block}#paper{position:static;max-height:80vh}#text{padding:16px}#back{display:block}.sheet{padding:18px}.copy{padding:18px 16px 4px}summary{padding:14px 16px}.in{padding:0 16px 18px}#first ol{display:block}.top h2{font-size:26px}h1{font-size:23px}#box{min-height:220px}}
 @media print{.body[hidden]{display:block!important}header button,.btns,.point button,#paper,footer a,.tools,#ask,.day,#shelf{display:none}#first{background:none;color:#000;border:2px solid #000}#first button{display:inline!important;color:#000}.two{display:block}body{background:#fff}.copy{border-left:0;border-right:0;padding:8px 0}.point{break-inside:avoid}}
+#auto h2{margin:0;font-size:21px;line-height:1.3}#auto p{margin:4px 0 14px}#auto .btns+p{margin-top:14px}
