@@ -52,12 +52,12 @@ const CASES = {
   change: [['By continuing to use the service after a change you accept the new terms.', 'We may modify these terms at any time.'], ['You can change your profile settings at any time you like.']],
   nosell: [['We do not sell your personal information.', "We don't sell your data to anybody."], ['We may sell your personal data to our partners in trade.', "Use your own account, and don't sell or transfer your account to anyone.", 'Do not sell or share my personal information.', 'We do not knowingly sell the personal data of people under the age of 16.']],
   access: [['You have the right to access and delete your personal data.'], ['We reserve the right to remove any content we do not like.', 'If you do this we may terminate your access to your account.', 'If you do not use these features, you may lose access to your account.']],
-  export: [['You can download a copy of your data in the settings.'], ['You may not download the videos of other people from here.', 'You can report alleged infringement by emailing a copy of the information to us.']],
+  export: [['You can download a copy of your data in the settings.'], ['You may not download the videos of other people from here.', 'You can report alleged infringement by emailing a copy of the information to us.', 'You permit other users to reproduce, download and make a copy of your content.']],
   optout: [['You can opt out of marketing emails at any time.'], ['You cannot opt out of these important service messages now.']],
   refund: [['You will receive a full refund if you cancel within 14 days.'], ['There will be no refund for the days that you did not use.']],
-  cancel: [['You may cancel your subscription at any time in the settings.'], ['You may not cancel the subscription during the first year.']],
+  cancel: [['You may cancel your subscription at any time in the settings.'], ['You may not cancel the subscription during the first year.', 'You may cancel your request, in which case you may be charged a cancellation fee.']],
   notice: [['We will notify you by email before we change these terms.'], ['We may change these terms without notice to you or anyone.']],
-  own: [['You retain ownership of the content you upload.'], ['You will not own the software that you download from here.']],
+  own: [['You retain ownership of the content you upload.'], ['You will not own the software that you download from here.', 'You promise that you own the content that you post on the site.', 'You own or have the right to post all of the content you upload.', 'If you only own the rights to the recording, do not upload the work.']],
   optarb: [['You may opt out of arbitration by writing to us within 30 days.'], ['There is no way to opt out of the arbitration in this case.']],
 };
 for (const { id } of B.RULES) { assert(CASES[id], 'no case for ' + id); for (const s of CASES[id][0]) assert(ids(s).includes(id), id + ' misses: ' + s); for (const s of CASES[id][1]) assert(!ids(s).includes(id), id + ' wrongly finds: ' + s); }
