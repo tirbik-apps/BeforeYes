@@ -2,9 +2,10 @@
   "manifest_version": 3,
   "name": "BeforeYes",
   "description": "Shows what terms and privacy policies really say, in English or Bangla. No AI, nothing is sent anywhere.",
-  "version": "1.0.0",
-  "permissions": ["activeTab", "scripting", "storage"],
+  "version": "1.1.0",
+  "permissions": ["activeTab", "scripting", "storage", "contextMenus"],
   "background": { "service_worker": "background.js" },
+  "commands": { "_execute_action": { "suggested_key": { "default": "Alt+Shift+Y" } } },
   "action": { "default_title": "BeforeYes: read these terms", "default_icon": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png" } },
   "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" }
 }
