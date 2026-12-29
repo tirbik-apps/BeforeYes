@@ -1,0 +1,48 @@
+/* A form in three copies: pink to think about, white to know, green in your favour. Their words are in serif, ours are not. */
+:root{color-scheme:light dark;--desk:#efeaec;--sheet:#fff;--ink:#23161b;--soft:#66545b;--line:#ddd2d6;--edge:#94808a;--key:#7a1533;--keyhi:#97204a;--keyink:#fff;--tint:#f7f2f4;--pink:#fbe3e9;--pinkline:#c43d63;--green:#e0f1e4;--greenline:#2f7d4a;--know:#e9ecf3;--knowline:#66728f;--pinkink:#8a1a3e;--greenink:#1d5c34}
+@media(prefers-color-scheme:dark){:root{--desk:#171013;--sheet:#21181c;--ink:#f3e9ed;--soft:#bfaab2;--line:#3b2d33;--edge:#8b7680;--key:#a92c56;--keyhi:#c03a68;--tint:#2b2025;--pink:#4a1f2d;--pinkline:#e8809e;--green:#1c3d28;--greenline:#74c08d;--know:#2b303d;--knowline:#98a5c4;--pinkink:#ffb3c7;--greenink:#a5e0b8}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.6 "Segoe UI","Noto Sans Bengali","Nirmala UI",system-ui,sans-serif}
+header,main,footer{max-width:1240px;margin:0 auto;padding:0 24px}
+header{display:flex;gap:14px;align-items:center;padding-top:20px;padding-bottom:20px}header img{flex:none}header div{flex:1;min-width:0}
+h1{margin:0;font-size:25px;line-height:1.15}header p{margin:3px 0 0;color:var(--soft)}
+button,textarea{font:inherit;color:inherit}
+button{min-height:44px;cursor:pointer;border-radius:6px;border:1px solid var(--edge);background:var(--sheet);padding:8px 16px;font-weight:600}button:hover{border-color:var(--ink);background:var(--tint)}
+button.main{background:var(--key);border-color:var(--key);color:var(--keyink)}button.main:hover{background:var(--keyhi)}
+:focus-visible{outline:3px solid var(--pinkline);outline-offset:2px}
+.sheet{background:var(--sheet);border:1px solid var(--line);border-radius:4px;padding:28px}
+.soft{color:var(--soft)}.btns{display:flex;flex-wrap:wrap;gap:10px}
+#start .sheet{max-width:860px;margin:12px auto 0}
+#start label{font-size:21px;font-weight:700;line-height:1.3}#hint{margin:4px 0 14px}
+#box{display:block;width:100%;min-height:280px;resize:vertical;border:1px solid var(--edge);border-radius:4px;background:var(--sheet);padding:14px 16px;font-family:Georgia,"Noto Serif Bengali",serif;margin-bottom:14px}
+.lock{margin:16px 0 0;padding-left:14px;border-left:3px solid var(--greenline)}
+.warn{margin:0 0 20px;padding:12px 16px;background:var(--know);border-left:3px solid var(--knowline)}
+.top{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between;margin:12px 0 22px}
+.top h2{margin:0;font-size:32px;line-height:1.2}.top p{margin:4px 0 0;color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.copy{padding:22px 24px 8px;border-radius:4px;margin-bottom:20px;background:var(--sheet);border:1px solid var(--line);border-top:5px solid var(--knowline)}
+.copy.mind{border-top-color:var(--pinkline)}.copy.good{border-top-color:var(--greenline)}
+.copy>h3{margin:0 0 4px;font-size:22px;line-height:1.3}
+.copy h4{margin:18px 0 2px;font-size:15px;color:var(--soft)}
+.point{border-top:1px solid var(--line)}h4+.point{border-top:0}
+.point h5{margin:0;font-size:17px}.point h5 button{display:flex;gap:6px 14px;align-items:center;width:100%;min-height:48px;padding:9px 0;text-align:left;line-height:1.4;border:0;border-radius:0;text-decoration:none}
+.point h5 button::before{content:"";flex:none;width:8px;height:8px;margin:0 4px 0 2px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(-45deg)}.point h5 [aria-expanded=true]::before{transform:rotate(45deg)}
+.point h5 span:first-of-type{flex:1}.body{padding:0 0 8px 28px}.point p{margin:0}
+.point blockquote{margin:10px 0 6px;padding:10px 14px;font-family:Georgia,serif;font-size:15.5px;overflow-wrap:anywhere;background:var(--know)}
+.mind .point blockquote{background:var(--pink)}.good .point blockquote{background:var(--green)}
+.facts{flex:none;max-width:45%;font-size:15px;padding:1px 9px;border-radius:3px;background:var(--know)}.mind .facts{background:var(--pink);color:var(--pinkink)}.good .facts{background:var(--green);color:var(--greenink)}
+.point button{border-color:transparent;background:none;padding:8px 0;text-decoration:underline;text-underline-offset:3px}.point button:hover{color:var(--key)}
+@media(prefers-color-scheme:dark){.point button:hover{color:var(--pinkink)}}
+#paper{position:sticky;top:16px;background:var(--sheet);border:1px solid var(--line);border-radius:4px;display:flex;flex-direction:column;max-height:calc(100vh - 32px)}
+#paper .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line)}#paper .bar h3{margin:0;font-size:17px;flex:1}#paper .bar span{color:var(--soft)}
+#text{overflow:auto;padding:20px 24px 40px;white-space:pre-wrap;overflow-wrap:anywhere;font:15.5px/1.7 Georgia,serif;position:relative}
+#text mark{color:inherit;background:var(--know);padding:1px 0;box-decoration-break:clone;-webkit-box-decoration-break:clone}#text .mind{background:var(--pink)}#text .good{background:var(--green)}
+#text .now{outline:3px solid var(--ink);outline-offset:1px}
+.miss{margin:0;padding-left:20px}.miss li{margin:4px 0}.copy .soft{margin:4px 0 12px}
+#head:focus{outline:0}
+.said{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+a{color:inherit;text-underline-offset:3px}
+footer{padding-top:32px;padding-bottom:48px;color:var(--soft)}footer p{margin:6px 0;max-width:80ch}
+#back{display:none}
+@media(max-width:900px){header,main,footer{padding-left:14px;padding-right:14px}.two{display:block}#paper{position:static;max-height:80vh}#text{padding:16px}#back{display:block}.sheet{padding:18px}.copy{padding:18px 16px 4px}.top h2{font-size:26px}h1{font-size:23px}#box{min-height:220px}}
+@media print{.body[hidden]{display:block!important}header button,.btns,.point button,#paper,footer a{display:none}.two{display:block}body{background:#fff}.copy{border-left:0;border-right:0;padding:8px 0}.point{break-inside:avoid}}
