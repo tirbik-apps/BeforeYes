@@ -27,7 +27,7 @@ Nothing is sent anywhere: the page forbids itself every connection (`connect-src
 
 ## How good is it?
 
-Measured on 29 December 2026 with 38 texts of companies that were not used while writing the rules, against what volunteers of [ToS;DR](https://tosdr.org) had marked by hand:
+Measured on 29 December 2026 with 38 texts of companies that were not used while writing the rules (a few small repairs came after reading the results), against what volunteers of [ToS;DR](https://tosdr.org) had marked by hand:
 
 - It found **138 of 168** marked things (82 %). Some of the marks are older than the text, so a part of the misses are not real ones.
 - We read 100 of its findings from these companies: about **9 in 10** were right. The others showed a sentence that did not matter.
